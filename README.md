@@ -31,7 +31,7 @@ A Python application to fetch, process, and score Blood Bowl matches from the Fu
 
 2. Install dependencies:
    ```bash
-   pip install requests
+   pip install requests jinja2
    ```
 
 ## Usage
