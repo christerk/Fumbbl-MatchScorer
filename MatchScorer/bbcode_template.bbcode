@@ -1,0 +1,6 @@
+[table]
+[tr][td]Total[/td][td]Team Name[/td][td]Coach[/td][td]Top 5 Scores[/td][/tr]
+{% for team in teams %}
+[tr][td]{{ team.total }}[/td][td]{{ team.name }}[/td][td]{{ team.coach }}[/td][td]{{ team.scores }}[/td][/tr]
+{% endfor %}
+[/table]
