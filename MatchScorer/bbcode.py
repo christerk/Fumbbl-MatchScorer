@@ -1,36 +1,32 @@
 import os
+from jinja2 import Template
 
 def generate_bbcode(team_summaries, team_info):
     template_path = os.path.join(os.path.dirname(__file__), 'bbcode_template.bbcode')
     with open(template_path, 'r') as f:
-        template = f.read()
+        template_content = f.read()
     
-    # Find the loop
-    loop_start = template.find('{% for team in teams %}')
-    loop_end = template.find('{% endfor %}')
-    if loop_start == -1 or loop_end == -1:
-        # Fallback to hardcoded
-        return fallback_generate_bbcode(team_summaries, team_info)
+    template = Template(template_content)
     
-    header = template[:loop_start].rstrip()
-    row_template = template[loop_start + len('{% for team in teams %}'):loop_end].strip()
-    footer = template[loop_end + len('{% endfor %}'):].lstrip()
-    
-    rows = ''
+    teams = []
     for team_id, total, scores_list in team_summaries:
         info = team_info[team_id]
-        row = row_template.replace('{{ team.total }}', str(total))
-        row = row.replace('{{ team.name }}', info['name'])
-        row = row.replace('{{ team.coach }}', info['coach'])
-        row = row.replace('{{ team.scores }}', str(scores_list))
-        rows += row + '\n'
+        scores = [{'score': s, 'match_id': mid} for s, mid in scores_list]
+        teams.append({
+            'total': total,
+            'name': info['name'],
+            'id': info['id'],
+            'coach': info['coach'],
+            'scores': scores
+        })
     
-    return header + '\n' + rows + footer
+    return template.render(teams=teams)
 
 def fallback_generate_bbcode(team_summaries, team_info):
     output = "[table]\n[tr][td]Total[/td][td]Team Name[/td][td]Coach[/td][td]Top 5 Scores[/td][/tr]\n"
     for team_id, total, scores_list in team_summaries:
         info = team_info[team_id]
-        output += f"[tr][td]{total}[/td][td]{info['name']}[/td][td]{info['coach']}[/td][td]{scores_list}[/td][/tr]\n"
+        scores_str = ', '.join(f"{s} ({mid})" for s, mid in scores_list)
+        output += f"[tr][td]{total}[/td][td]{info['name']}[/td][td]{info['coach']}[/td][td]{scores_str}[/td][/tr]\n"
     output += "[/table]"
     return output

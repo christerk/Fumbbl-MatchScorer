@@ -1,6 +1,6 @@
-[table]
-[tr][td]Total[/td][td]Team Name[/td][td]Coach[/td][td]Top 5 Scores[/td][/tr]
-{% for team in teams %}
-[tr][td]{{ team.total }}[/td][td]{{ team.name }}[/td][td]{{ team.coach }}[/td][td]{{ team.scores }}[/td][/tr]
-{% endfor %}
+[table width=100%]\
+[tr][th]Total[/th][th]Team Name[/th][th]Coach[/th][th]Top 5 Scores[/th][/tr]\
+{%- for team in teams %}
+[tr][td]{{ team.total }}[/td][td][url="/t/{{ team.id }}"]{{ team.name }}[/url][/td][td][url="/~{{ team.coach }}"]{{ team.coach }}[/url][/td][td]{%- for score in team.scores %}[url="/p/match?id={{ score.match_id }}"]{{ score.score }}[/url]{% if not loop.last %}, {% endif %}{%- endfor %}[/td][/tr]\
+{%- endfor %}
 [/table]

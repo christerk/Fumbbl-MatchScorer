@@ -55,13 +55,13 @@ def process_data(quarter, year, roster_name):
             print_match(match, t1, t2, score)
             if t1.roster.name == roster_name:
                 if t1.id not in team_info:
-                    team_info[t1.id] = {'name': t1.name, 'coach': t1.coach.name}
+                    team_info[t1.id] = {'id': t1.id, 'name': t1.name, 'coach': t1.coach.name}
 
     print(f"\nTeam Scores Summary for Q{quarter} {year} ({roster_name}):")
     team_summaries = []
     for team_id in team_scores:
         total = team_scores[team_id]['sum']
-        scores_list = [s for s, mid in team_scores[team_id]['scores']]
+        scores_list = team_scores[team_id]['scores']
         team_summaries.append((team_id, total, scores_list))
     team_summaries.sort(key=lambda x: x[1], reverse=True)
     for team_id, total, scores_list in team_summaries:
